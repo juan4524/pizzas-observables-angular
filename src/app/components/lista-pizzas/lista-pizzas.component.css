@@ -1,0 +1,69 @@
+/* =========================
+   Componenete base
+   ========================= */
+:host {
+  display: block;
+  font-family: system-ui, Arial, sans-serif;
+}
+
+/* =========================
+   Bloques y encabezados
+   ========================= */
+.bloque { margin: 10px 0 14px; }
+h1 { font-size: 1.4rem; margin: 0 0 6px; }
+h2 { font-size: 1rem; font-weight: 600; margin: 10px 0 6px; }
+.nota { color: #555; font-size: .95rem; margin: 4px 0 10px; }
+
+/* =========================
+   Lista y tarjetas de pizza
+   ========================= */
+.lista { list-style: none; margin: 0; padding: 0; }
+.item {
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  background: #fff;
+}
+
+/* =========================
+   Destacado de pizzas especiales (dorado)
+   ========================= */
+.item.especial {
+  border-left: 4px solid #DAA520;      /* dorado */
+  background: #FFF8E6;                  /* dorado suave */
+}
+
+/* =========================
+   Layout de fila y tipografías
+   ========================= */
+.fila { display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; }
+.nombre { font-weight: 600; }
+.nombre.mayus { letter-spacing: .5px; } /* solo se aplica a la vista 3 */
+.precio, .tamano { color: #555; font-size: .95rem; }
+.ingredientes { color: #666; font-size: .95rem; margin-top: 4px; }
+
+/* =========================
+   Badges (estado visual)
+   ========================= */
+.badge {
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: .85rem;
+  border: 1px solid transparent;
+}
+.badge-especial {
+  background: #FFE8A3;                  /* dorado */
+  color: #5b3a00;
+  border-color: #F0CF73;
+}
+.badge-normal {
+  background: #f3f3f3;
+  color: #444;
+  border-color: #e3e3e3;
+}
+
+/* =========================
+   Estado de carga
+   ========================= */
+.cargando { color: #666; font-style: italic; }

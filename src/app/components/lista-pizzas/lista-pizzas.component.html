@@ -1,0 +1,63 @@
+<section class="bloque">
+  <h1>Manejo de pizzas</h1>
+  <p class="nota">
+    Munu de inicio, contiene las pizzas normales y las especiales en la misma lista: 1) Lista normal (sin operadores),
+    2) Filtramos las pizzas (solo especiales) y 3) Trasnformamos el nombre de las pizzas especiales (nombres en MAYÚSCULAS).
+    El filtrado y la transformación suceden antes de la plantilla.
+  </p>
+</section>
+
+<section class="bloque">
+  <h2>1) Original (sin operadores)</h2>
+  <!-- AsyncPipe suscribe a pizzasFuente$ y expone la emisión como 'pizzas'.
+       'else cargando' muestra el template de carga si todavía no hay datos. -->
+  <ul class="lista" *ngIf="pizzasFuente$ | async as pizzas; else cargando">
+    <li class="item" *ngFor="let p of pizzas; trackBy: trackById" [class.especial]="p.especial">
+      <div class="fila">
+        <span class="nombre">{{ p.nombre }}</span>
+        <span class="precio">Precio: {{ p.precio }}</span>
+        <span class="tamano">Tamaño: {{ p.tamano }}</span>
+        <span class="badge" [class.badge-especial]="p.especial" [class.badge-normal]="!p.especial">
+          {{ p.especial ? 'Especial' : 'Normal' }}
+        </span>
+      </div>
+      <div class="ingredientes">Ingredientes: {{ p.ingredientes.join(', ') }}</div>
+    </li>
+  </ul>
+</section>
+
+<section class="bloque">
+  <h2>2) Filtrado (Seleccionamos las pizzas especiales)</h2>
+  <!-- AsyncPipe: suscribe a pizzasEspeciales$ y crea la variable local 'pizzas' -->
+  <ul class="lista" *ngIf="pizzasEspeciales$ | async as pizzas">
+    <li class="item especial" *ngFor="let p of pizzas; trackBy: trackById">
+      <div class="fila">
+        <span class="nombre">{{ p.nombre }}</span>
+        <span class="precio">Precio: {{ p.precio }}</span>
+        <span class="tamano">Tamaño: {{ p.tamano }}</span>
+        <span class="badge badge-especial">Especial</span>
+      </div>
+      <div class="ingredientes">Ingredientes: {{ p.ingredientes.join(', ') }}</div>
+    </li>
+  </ul>
+</section>
+
+<section class="bloque">
+  <h2>3) Transformado (Cambiamos el nombre de las pizzas especiales a MAYÚSCULAS)</h2>
+    <!-- AsyncPipe: suscribe a pizzasEspecialesMayusculas$ (la transformacion se hace en el componente) -->
+  <ul class="lista" *ngIf="pizzasEspecialesMayusculas$ | async as pizzas">
+    <li class="item especial" *ngFor="let p of pizzas; trackBy: trackById">
+      <div class="fila">
+        <span class="nombre mayus">{{ p.nombre }}</span>
+        <span class="precio">Precio: {{ p.precio }}</span>
+        <span class="tamano">Tamaño: {{ p.tamano }}</span>
+        <span class="badge badge-especial">Especial</span>
+      </div>
+      <div class="ingredientes">Ingredientes: {{ p.ingredientes.join(', ') }}</div>
+    </li>
+  </ul>
+</section>
+
+<ng-template #cargando>
+  <div class="cargando">Cargando datos…</div>
+</ng-template>
